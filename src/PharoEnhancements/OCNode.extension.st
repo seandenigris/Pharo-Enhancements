@@ -1,6 +1,6 @@
-Extension { #name : 'RBNode' }
+Extension { #name : 'OCNode' }
 
 { #category : '*PharoEnhancements' }
-RBNode >> peTransformer [
+OCNode >> peTransformer [
 	^ PeASTTransformer on: self
 ]
