@@ -18,7 +18,11 @@ LePageType >> snippetBuilder [
 ]
 
 { #category : '*PharoEnhancements-GToolkit' }
-LePageType class >> updatePrimaryDBPageTypes [
+LePageType class >> updatePageTypes [
+	"Send from the class-side initialize method of a new page type.
+    Existing databases may predate the new type, as may the cached
+    JSON reader and writer mappings."
 
-	LeDatabasesRegistry defaultPrimaryDatabase updatePageTypes
+    LeDatabase allSubInstancesDo: #populatePageTypes.
+    LeJsonV4 cleanUp
 ]
