@@ -8,12 +8,13 @@ PharoWiki
 ]]] 
 "
 Class {
-	#name : #BaselineOfPharoEnhancements,
-	#superclass : #BaselineOf,
-	#category : #BaselineOfPharoEnhancements
+	#name : 'BaselineOfPharoEnhancements',
+	#superclass : 'BaselineOf',
+	#category : 'BaselineOfPharoEnhancements',
+	#package : 'BaselineOfPharoEnhancements'
 }
 
-{ #category : #baseline }
+{ #category : 'baseline' }
 BaselineOfPharoEnhancements >> baseline: spec [
 	<baseline>
 	spec for: #common do: [ 
@@ -29,16 +30,14 @@ BaselineOfPharoEnhancements >> baseline: spec [
 		spec group: #'default' with: #(#'PharoEnhancements-GToolkit' #'PharoEnhancements-PetitParser2') ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BaselineOfPharoEnhancements >> customProjectAttributes [
 	^ self isGTImage
 			ifFalse: [ #(notGToolkit) ]
 			ifTrue: [ #(GToolkit) ]
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BaselineOfPharoEnhancements >> isGTImage [
-	
-	^ RPackageOrganizer default packageNames anySatisfy: [ :pn | pn beginsWith: 'Lepiter-' ].
-	"Implementation note: used to check for GToolkit prefix, but P7 has a GToolkit-Examples package. Lepiter, OTOH, could only be loaded in a GT image"
+	^ Smalltalk globals hasClassNamed: #GtWorld
 ]

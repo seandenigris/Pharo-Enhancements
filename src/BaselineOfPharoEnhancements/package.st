@@ -1,1 +1,1 @@
-Package { #name : #BaselineOfPharoEnhancements }
+Package { #name : 'BaselineOfPharoEnhancements' }
